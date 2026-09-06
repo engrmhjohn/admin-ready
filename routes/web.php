@@ -28,6 +28,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::prefix('/dashboard')->group(function () {
         Route::resource('/users', UserController::class)->except(['show']);
         Route::patch('/users/{user}/toggle-status', [UserController::class, 'toggleStatus'])->name('users.toggle-status');
+        Route::patch('/users/{user}/toggle-email-verification', [UserController::class, 'toggleEmailVerification'])->name('users.toggle-email-verification');
         Route::get('/users/trashed', [UserController::class, 'trashed'])->name('users.trashed');
         Route::put('/users/{user}/restore', [UserController::class, 'restore'])->name('users.restore');
         Route::get('/users/{user}/impersonate', [UserController::class, 'impersonate'])->name('users.impersonate');

@@ -174,6 +174,7 @@
                                                     <th>Name</th>
                                                     <th>Username</th>
                                                     <th>Email</th>
+                                                    <th>Email Verified</th>
                                                     <th>Phone</th>
                                                     <th>Roles</th>
                                                     <th class="text-end">Action</th>
@@ -193,6 +194,29 @@
                                                     </td>
                                                     <td>{{ $user->username }}</td>
                                                     <td>{{ $user->email }}</td>
+                                                    <td>
+                                                        @can('user-toggle')
+                                                        <form action="{{ route('users.toggle-email-verification', $user->id) }}" method="POST" class="d-inline">
+                                                            @csrf
+                                                            @method('PATCH')
+                                                            @if($user->hasVerifiedEmail())
+                                                                <button type="submit" class="btn btn-sm p-0 border-0 bg-transparent" title="Click to mark email unverified">
+                                                                    <span class="badge bg-success"><i class='bx bx-check-circle me-1'></i> Verified</span>
+                                                                </button>
+                                                            @else
+                                                                <button type="submit" class="btn btn-sm p-0 border-0 bg-transparent" title="Click to mark email verified">
+                                                                    <span class="badge bg-warning text-dark"><i class='bx bx-time-five me-1'></i> Unverified</span>
+                                                                </button>
+                                                            @endif
+                                                        </form>
+                                                        @else
+                                                            @if($user->hasVerifiedEmail())
+                                                                <span class="badge bg-success"><i class='bx bx-check-circle me-1'></i> Verified</span>
+                                                            @else
+                                                                <span class="badge bg-warning text-dark"><i class='bx bx-time-five me-1'></i> Unverified</span>
+                                                            @endif
+                                                        @endcan
+                                                    </td>
                                                     <td>{{ $user->phone }}</td>
                                                     <td>
                                                         @foreach($user->roles as $role)

@@ -17,7 +17,7 @@ class UserController extends Controller
         $this->middleware('permission:user-create')->only(['create', 'store']);
         $this->middleware('permission:user-edit')->only(['edit', 'update']);
         $this->middleware('permission:user-delete')->only(['destroy']);
-        $this->middleware('permission:user-toggle')->only(['toggleStatus']);
+        $this->middleware('permission:user-toggle')->only(['toggleStatus', 'toggleEmailVerification']);
         $this->middleware('permission:user-restore')->only(['restore']);
         $this->middleware('permission:user-trashed')->only(['trashed']);
     }
@@ -55,6 +55,7 @@ class UserController extends Controller
             'phone' => $request->phone,
             'password' => Hash::make($request->password),
             'status' => $request->status,
+            'email_verified_at' => now(),
         ]);
 
         $user->syncRoles($request->roles);
@@ -95,6 +96,14 @@ class UserController extends Controller
     {
         $user->update(['status' => !$user->status]);
         return redirect()->route('users.index')->with('success', 'User status updated successfully.');
+    }
+
+    public function toggleEmailVerification(User $user)
+    {
+        $user->update([
+            'email_verified_at' => $user->hasVerifiedEmail() ? null : now(),
+        ]);
+        return redirect()->route('users.index')->with('success', 'Email verification status updated successfully.');
     }
 
     public function restore($id)
