@@ -100,7 +100,7 @@
                                         <td class="text-center" style="max-width: 300px;">
                                             <div class="d-flex flex-wrap gap-1 align-items-center justify-content-center">
                                                 @forelse($role->permissions as $permission)
-                                                    <span class="badge" style="background:rgba(74,144,217,0.1);color:#4A90D9;font-weight:500;padding:3px 8px;border-radius:4px;font-size:11px;white-space:nowrap;">
+                                                    <span class="badge badge-primary-soft">
                                                         {{ ucwords(str_replace('-', ' ', $permission->name)) }}
                                                     </span>
                                                 @empty

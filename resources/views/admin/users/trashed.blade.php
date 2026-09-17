@@ -45,7 +45,7 @@
                                                     <td>{{ $user->phone }}</td>
                                                     <td>
                                                         @foreach($user->roles as $role)
-                                                            <span class="badge badge-secondary text-white mx-1">{{ $role->name }}</span>
+                                                            <span class="badge badge-primary-soft mx-1">{{ $role->name }}</span>
                                                         @endforeach
                                                     </td>
                                                     <td class="text-end">

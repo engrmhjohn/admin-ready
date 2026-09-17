@@ -3,16 +3,19 @@
     <div class="sidebar-logo">
         <!-- Logo Header -->
         <div class="logo-header" data-background-color="purple">
-
-            <a href="#" class="logo">
+            <a href="{{ route('dashboard') }}" class="logo text-decoration-none">
                 @if (isset($setting) && $setting->alternative_logo)
-                    <img src="{{ asset($setting->alternative_logo) }}" alt="navbar brand" class="navbar-brand" height="40">
+                    <img src="{{ asset($setting->alternative_logo) }}" alt="navbar brand" class="navbar-brand" height="38">
+                @else
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="d-flex align-items-center justify-content-center rounded-3 p-2" style="background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); width: 36px; height: 36px; box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);">
+                            <i data-lucide="shield-check" style="width:20px;height:20px;color:#ffffff"></i>
+                        </div>
+                        <span class="fw-extrabold text-white fs-5 tracking-tight" style="letter-spacing: -0.02em;">ADMIN<span style="color:#818cf8;">READY</span></span>
+                    </div>
                 @endif
             </a>
             <div class="nav-toggle">
-                <button class="btn btn-toggle toggle-sidebar">
-                    <i class="gg-menu-right"></i>
-                </button>
                 <button class="btn btn-toggle sidenav-toggler">
                     <i class="gg-menu-left"></i>
                 </button>
@@ -20,7 +23,6 @@
             <button class="topbar-toggler more">
                 <i class="gg-more-vertical-alt"></i>
             </button>
-
         </div>
         <!-- End Logo Header -->
     </div>
@@ -29,10 +31,11 @@
             <ul class="nav nav-secondary">
                 <li class="nav-item {{ request()->is('dashboard') ? 'active' : '' }}">
                     <a href="{{ route('dashboard') }}">
-                        <i data-lucide="home"></i>
+                        <i data-lucide="layout-dashboard"></i>
                         <p>Dashboard</p>
                     </a>
                 </li>
+
                 @can('user-view')
                 <li class="nav-item submenu {{ request()->routeIs('users*', 'roles*', 'permissions*') ? 'active' : '' }}">
                     <a data-bs-toggle="collapse" href="#users" aria-expanded="{{ request()->routeIs('users*', 'roles*', 'permissions*') ? 'true' : 'false' }}">
@@ -45,7 +48,7 @@
                             @can('user-view')
                             <li class="{{ request()->routeIs('users.index') ? 'active' : '' }}">
                                 <a href="{{ route('users.index') }}">
-                                    <span class="sub-item">Users</span>
+                                    <span class="sub-item">Users List</span>
                                 </a>
                             </li>
                             @endcan
@@ -75,6 +78,7 @@
                     </div>
                 </li>
                 @endcan
+
                 @can('setting-view')
                 <li class="nav-item submenu {{ request()->routeIs('settings*') ? 'active' : '' }}">
                     <a data-bs-toggle="collapse" href="#website">
@@ -86,7 +90,7 @@
                         <ul class="nav nav-collapse pb-0">
                             <li class="{{ request()->routeIs('settings.index') ? 'active' : '' }}">
                                 <a href="{{ route('settings.index') }}">
-                                    <span class="sub-item">Settings</span>
+                                    <span class="sub-item">General Settings</span>
                                 </a>
                             </li>
                         </ul>

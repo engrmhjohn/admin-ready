@@ -1,97 +1,104 @@
 @extends('layouts.admin')
-@section('title', 'Dashboard')
+@section('title', 'Executive Dashboard')
 @section('content')
-<div class="container">
-	<div class="page-inner">
-        <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row p-3">
-            <div>
-                <h3 class="fw-bold mb-3"><i data-lucide="home" style="width:22px;height:22px;vertical-align:text-bottom"></i> Dashboard</h3>
+<div class="container-fluid p-0">
+	<div class="page-inner mt-5">
+        
+        {{-- Executive Hero Banner --}}
+        <div class="hero-dashboard-card mb-4 mt-3">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+                <div>
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <span class="badge-hero">
+                            <i data-lucide="sparkles" class="me-1" style="width:14px;height:14px;display:inline-block;vertical-align:middle;"></i> Executive Overview
+                        </span>
+                        <span class="badge-hero">
+                            <i data-lucide="calendar" class="me-1" style="width:14px;height:14px;display:inline-block;vertical-align:middle;"></i> {{ date('F j, Y') }}
+                        </span>
+                    </div>
+                    <h1 class="hero-title">Welcome back, {{ Auth::user()->name }}!</h1>
+                    <p class="hero-subtitle mb-0">Here is your live enterprise performance, active users, and system metrics overview.</p>
+                </div>
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    @can('user-create')
+                    <a href="{{ route('users.index') }}" class="btn btn-primary shadow-lg">
+                        <i data-lucide="user-plus" style="width:16px;height:16px"></i> Add New User
+                    </a>
+                    @endcan
+                    @can('setting-view')
+                    <a href="{{ route('settings.index') }}" class="btn btn-label-secondary">
+                        <i data-lucide="sliders" style="width:16px;height:16px"></i> Settings
+                    </a>
+                    @endcan
+                </div>
             </div>
-            {{-- <div class="ms-md-auto py-2 py-md-0">
-                <a href="{{ route('admin.clear-cache') }}" class="btn btn-label-info btn-round me-2 mb-2">Cache Clear</a>
-                @if($isDown)
-                @can('maintenance-off')
-                <form action="{{ route('maintenance.off') }}" method="POST" style="display:inline;">
-                    @csrf
-                    <button class="btn btn-label-danger btn-round mb-2">Maintenance Off</button>
-                </form>
-                @endcan
-                @else
-                @can('maintenance-on')
-                <form action="{{ route('maintenance.on') }}" method="POST" style="display:inline;">
-                    @csrf
-                    <button class="btn btn-label-success btn-round mb-2">Maintenance On</button>
-                </form>
-                @endcan
-                @endif
-            </div> --}}
         </div>
 
-        {{-- Stat Cards --}}
-        <div class="row g-3">
-            <div class="col-sm-6 col-md-3">
-                <div class="stat-card stat-card-secondary">
+        {{-- Stat Cards Grid --}}
+        <div class="row g-3 mb-4">
+            <div class="col-sm-6 col-xl-3">
+                <div class="stat-card stat-card-primary">
                     <div class="stat-card-body">
                         <div class="stat-card-icon">
                             <i data-lucide="package"></i>
                         </div>
                         <div class="stat-card-content">
-                            <p class="stat-card-label">Total Product</p>
+                            <p class="stat-card-label">Total Products</p>
                             <h3 class="stat-card-value">345</h3>
                             <span class="stat-card-change up">
-                                <i data-lucide="trending-up" style="width:14px;height:14px"></i>
-                                +12%
+                                <i data-lucide="trending-up" style="width:12px;height:12px"></i>
+                                +12.4% vs last month
                             </span>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="col-sm-6 col-md-3">
+            <div class="col-sm-6 col-xl-3">
                 <div class="stat-card stat-card-success">
                     <div class="stat-card-body">
                         <div class="stat-card-icon">
                             <i data-lucide="folder-tree"></i>
                         </div>
                         <div class="stat-card-content">
-                            <p class="stat-card-label">Total Category</p>
-                            <h3 class="stat-card-value">345</h3>
+                            <p class="stat-card-label">Categories</p>
+                            <h3 class="stat-card-value">48</h3>
                             <span class="stat-card-change up">
-                                <i data-lucide="trending-up" style="width:14px;height:14px"></i>
-                                +8%
+                                <i data-lucide="trending-up" style="width:12px;height:12px"></i>
+                                +8.2% vs last month
                             </span>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="col-sm-6 col-md-3">
+            <div class="col-sm-6 col-xl-3">
                 <div class="stat-card stat-card-info">
                     <div class="stat-card-body">
                         <div class="stat-card-icon">
                             <i data-lucide="users"></i>
                         </div>
                         <div class="stat-card-content">
-                            <p class="stat-card-label">Subscribers</p>
+                            <p class="stat-card-label">Active Users</p>
                             <h3 class="stat-card-value">1,303</h3>
                             <span class="stat-card-change up">
-                                <i data-lucide="trending-up" style="width:14px;height:14px"></i>
-                                +5%
+                                <i data-lucide="trending-up" style="width:12px;height:12px"></i>
+                                +5.1% vs last month
                             </span>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="col-sm-6 col-md-3">
-                <div class="stat-card stat-card-primary">
+            <div class="col-sm-6 col-xl-3">
+                <div class="stat-card stat-card-warning">
                     <div class="stat-card-body">
                         <div class="stat-card-icon">
-                            <i data-lucide="user-check"></i>
+                            <i data-lucide="shopping-cart"></i>
                         </div>
                         <div class="stat-card-content">
-                            <p class="stat-card-label">Total Customer</p>
+                            <p class="stat-card-label">Total Orders</p>
                             <h3 class="stat-card-value">1,345</h3>
                             <span class="stat-card-change down">
-                                <i data-lucide="trending-down" style="width:14px;height:14px"></i>
-                                -2%
+                                <i data-lucide="trending-down" style="width:12px;height:12px"></i>
+                                -1.8% vs last month
                             </span>
                         </div>
                     </div>
@@ -100,21 +107,23 @@
         </div>
 
         {{-- Charts Row 1: Line + Donut --}}
-        <div class="row mt-4">
-            <div class="col-md-8">
-                <div class="card">
+        <div class="row g-3 mb-4">
+            <div class="col-lg-8">
+                <div class="card h-100">
                     <div class="card-header">
                         <div class="card-head-row">
-                            <div class="card-title">Sales & Purchase</div>
+                            <div class="card-title">
+                                <i data-lucide="line-chart" class="text-primary" style="width:18px;height:18px"></i> Revenue & Purchase Analytics
+                            </div>
                             <div class="card-tools">
                                 <div class="dropdown">
-                                    <button class="btn btn-sm border border-dark dropdown-toggle me-0" type="button" data-bs-toggle="dropdown">
-                                        2025
+                                    <button class="btn btn-sm btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                        Year 2026
                                     </button>
-                                    <div class="dropdown-menu">
-                                        <a class="dropdown-item" href="#">2024</a>
-                                        <a class="dropdown-item" href="#">2023</a>
-                                        <a class="dropdown-item" href="#">2022</a>
+                                    <div class="dropdown-menu dropdown-menu-end">
+                                        <a class="dropdown-item" href="#">Year 2026</a>
+                                        <a class="dropdown-item" href="#">Year 2025</a>
+                                        <a class="dropdown-item" href="#">Year 2024</a>
                                     </div>
                                 </div>
                             </div>
@@ -125,27 +134,31 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-4">
-                <div class="card">
+            <div class="col-lg-4">
+                <div class="card h-100">
                     <div class="card-header">
                         <div class="card-head-row">
-                            <div class="card-title">Orders</div>
+                            <div class="card-title">
+                                <i data-lucide="pie-chart" class="text-primary" style="width:18px;height:18px"></i> Order Distribution
+                            </div>
                         </div>
                     </div>
-                    <div class="card-body">
-                        <div id="ordersChart"></div>
+                    <div class="card-body d-flex align-items-center justify-content-center">
+                        <div id="ordersChart" class="w-100"></div>
                     </div>
                 </div>
             </div>
         </div>
 
         {{-- Charts Row 2: Bar + Pie --}}
-        <div class="row mt-4">
-            <div class="col-md-6">
-                <div class="card">
+        <div class="row g-3 mb-4">
+            <div class="col-lg-6">
+                <div class="card h-100">
                     <div class="card-header">
                         <div class="card-head-row">
-                            <div class="card-title">Weekly Revenue</div>
+                            <div class="card-title">
+                                <i data-lucide="bar-chart-2" class="text-primary" style="width:18px;height:18px"></i> Weekly Revenue vs Expenses
+                            </div>
                         </div>
                     </div>
                     <div class="card-body">
@@ -153,11 +166,13 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-6">
-                <div class="card">
+            <div class="col-lg-6">
+                <div class="card h-100">
                     <div class="card-header">
                         <div class="card-head-row">
-                            <div class="card-title">Traffic Sources</div>
+                            <div class="card-title">
+                                <i data-lucide="globe" class="text-primary" style="width:18px;height:18px"></i> Traffic Sources & Browsers
+                            </div>
                         </div>
                     </div>
                     <div class="card-body">
@@ -168,97 +183,116 @@
         </div>
 
         {{-- Widgets Row --}}
-        <div class="row mt-4">
-            <div class="col-md-4">
-                <div class="card">
+        <div class="row g-3">
+            <div class="col-lg-4">
+                <div class="card h-100">
                     <div class="card-header">
                         <div class="card-head-row">
-                            <div class="card-title"><i data-lucide="clock" style="width:16px;height:16px;vertical-align:text-bottom"></i> Recent Orders</div>
+                            <div class="card-title">
+                                <i data-lucide="clock" class="text-primary" style="width:18px;height:18px"></i> Recent Transactions
+                            </div>
                         </div>
                     </div>
                     <div class="card-body p-0">
-                        <div class="table-responsive">
-                            <table class="table table-borderless mb-0">
+                        <div class="table-responsive border-0">
+                            <table class="table table-hover mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Customer</th>
+                                        <th class="text-end">Status</th>
+                                    </tr>
+                                </thead>
                                 <tbody>
-                                    <tr><td class="ps-3 py-2">#ORD-1024</td><td>John Doe</td><td class="text-end pe-3"><span class="badge bg-success bg-opacity-10 text-success px-2 py-1">Completed</span></td></tr>
-                                    <tr><td class="ps-3 py-2">#ORD-1023</td><td>Jane Smith</td><td class="text-end pe-3"><span class="badge bg-warning bg-opacity-10 text-warning px-2 py-1">Pending</span></td></tr>
-                                    <tr><td class="ps-3 py-2">#ORD-1022</td><td>Mike Johnson</td><td class="text-end pe-3"><span class="badge bg-info bg-opacity-10 text-info px-2 py-1">Processing</span></td></tr>
-                                    <tr><td class="ps-3 py-2">#ORD-1021</td><td>Sarah Lee</td><td class="text-end pe-3"><span class="badge bg-success bg-opacity-10 text-success px-2 py-1">Completed</span></td></tr>
-                                    <tr><td class="ps-3 py-2">#ORD-1020</td><td>Tom Brown</td><td class="text-end pe-3"><span class="badge bg-danger bg-opacity-10 text-danger px-2 py-1">Cancelled</span></td></tr>
+                                    <tr><td class="fw-semibold">#ORD-1024</td><td>John Doe</td><td class="text-end"><span class="badge badge-success-soft">Completed</span></td></tr>
+                                    <tr><td class="fw-semibold">#ORD-1023</td><td>Jane Smith</td><td class="text-end"><span class="badge badge-warning-soft">Pending</span></td></tr>
+                                    <tr><td class="fw-semibold">#ORD-1022</td><td>Mike Johnson</td><td class="text-end"><span class="badge badge-info-soft">Processing</span></td></tr>
+                                    <tr><td class="fw-semibold">#ORD-1021</td><td>Sarah Lee</td><td class="text-end"><span class="badge badge-success-soft">Completed</span></td></tr>
+                                    <tr><td class="fw-semibold">#ORD-1020</td><td>Tom Brown</td><td class="text-end"><span class="badge badge-danger-soft">Cancelled</span></td></tr>
                                 </tbody>
                             </table>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="col-md-4">
-                <div class="card">
+            <div class="col-lg-4">
+                <div class="card h-100">
                     <div class="card-header">
                         <div class="card-head-row">
-                            <div class="card-title"><i data-lucide="trending-up" style="width:16px;height:16px;vertical-align:text-bottom"></i> Top Products</div>
+                            <div class="card-title">
+                                <i data-lucide="trending-up" class="text-primary" style="width:18px;height:18px"></i> Top Performing Products
+                            </div>
                         </div>
                     </div>
                     <div class="card-body p-0">
-                        <div class="table-responsive">
-                            <table class="table table-borderless mb-0">
+                        <div class="table-responsive border-0">
+                            <table class="table table-hover mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th class="text-end">Sales Count</th>
+                                    </tr>
+                                </thead>
                                 <tbody>
-                                    <tr><td class="ps-3 py-2"><i data-lucide="shirt" style="width:14px;height:14px"></i> Summer T-Shirt</td><td class="text-end pe-3">1,245 sold</td></tr>
-                                    <tr><td class="ps-3 py-2"><i data-lucide="watch" style="width:14px;height:14px"></i> Smart Watch</td><td class="text-end pe-3">987 sold</td></tr>
-                                    <tr><td class="ps-3 py-2"><i data-lucide="headphones" style="width:14px;height:14px"></i> Wireless Buds</td><td class="text-end pe-3">876 sold</td></tr>
-                                    <tr><td class="ps-3 py-2"><i data-lucide="smartphone" style="width:14px;height:14px"></i> Phone Case</td><td class="text-end pe-3">654 sold</td></tr>
-                                    <tr><td class="ps-3 py-2"><i data-lucide="backpack" style="width:14px;height:14px"></i> Laptop Bag</td><td class="text-end pe-3">432 sold</td></tr>
+                                    <tr><td><i data-lucide="shirt" class="me-2 text-primary" style="width:15px;height:15px"></i> Summer T-Shirt</td><td class="text-end fw-bold">1,245 sold</td></tr>
+                                    <tr><td><i data-lucide="watch" class="me-2 text-info" style="width:15px;height:15px"></i> Smart Watch</td><td class="text-end fw-bold">987 sold</td></tr>
+                                    <tr><td><i data-lucide="headphones" class="me-2 text-success" style="width:15px;height:15px"></i> Wireless Buds</td><td class="text-end fw-bold">876 sold</td></tr>
+                                    <tr><td><i data-lucide="smartphone" class="me-2 text-warning" style="width:15px;height:15px"></i> Phone Case</td><td class="text-end fw-bold">654 sold</td></tr>
+                                    <tr><td><i data-lucide="backpack" class="me-2 text-danger" style="width:15px;height:15px"></i> Laptop Bag</td><td class="text-end fw-bold">432 sold</td></tr>
                                 </tbody>
                             </table>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="col-md-4">
-                <div class="card">
+            <div class="col-lg-4">
+                <div class="card h-100">
                     <div class="card-header">
                         <div class="card-head-row">
-                            <div class="card-title"><i data-lucide="globe" style="width:16px;height:16px;vertical-align:text-bottom"></i> Browsers</div>
+                            <div class="card-title">
+                                <i data-lucide="activity" class="text-primary" style="width:18px;height:18px"></i> System Browsers
+                            </div>
                         </div>
                     </div>
                     <div class="card-body">
                         <div class="d-flex align-items-center mb-3">
-                            <span class="badge me-2" style="width:10px;height:10px;background:#4A90D9;border-radius:50%;padding:0"></span>
-                            <span>Chrome</span>
-                            <span class="ms-auto fw-bold">48%</span>
-                            <div class="progress ms-3" style="width:80px;height:6px;border-radius:3px;">
-                                <div class="progress-bar" style="width:48%;background:#4A90D9;border-radius:3px"></div>
+                            <span class="badge me-2" style="width:10px;height:10px;background:#6366f1;border-radius:50%;padding:0"></span>
+                            <span class="fw-semibold">Google Chrome</span>
+                            <span class="ms-auto fw-bold text-dark">48%</span>
+                            <div class="progress ms-3" style="width:90px;height:8px;border-radius:4px;">
+                                <div class="progress-bar" style="width:48%;background:#6366f1;border-radius:4px"></div>
                             </div>
                         </div>
                         <div class="d-flex align-items-center mb-3">
-                            <span class="badge me-2" style="width:10px;height:10px;background:#6BA3E8;border-radius:50%;padding:0"></span>
-                            <span>Firefox</span>
-                            <span class="ms-auto fw-bold">24%</span>
-                            <div class="progress ms-3" style="width:80px;height:6px;border-radius:3px;">
-                                <div class="progress-bar" style="width:24%;background:#6BA3E8;border-radius:3px"></div>
+                            <span class="badge me-2" style="width:10px;height:10px;background:#0ea5e9;border-radius:50%;padding:0"></span>
+                            <span class="fw-semibold">Mozilla Firefox</span>
+                            <span class="ms-auto fw-bold text-dark">24%</span>
+                            <div class="progress ms-3" style="width:90px;height:8px;border-radius:4px;">
+                                <div class="progress-bar" style="width:24%;background:#0ea5e9;border-radius:4px"></div>
                             </div>
                         </div>
                         <div class="d-flex align-items-center mb-3">
-                            <span class="badge me-2" style="width:10px;height:10px;background:#a0c4f0;border-radius:50%;padding:0"></span>
-                            <span>Safari</span>
-                            <span class="ms-auto fw-bold">16%</span>
-                            <div class="progress ms-3" style="width:80px;height:6px;border-radius:3px;">
-                                <div class="progress-bar" style="width:16%;background:#a0c4f0;border-radius:3px"></div>
+                            <span class="badge me-2" style="width:10px;height:10px;background:#10b981;border-radius:50%;padding:0"></span>
+                            <span class="fw-semibold">Apple Safari</span>
+                            <span class="ms-auto fw-bold text-dark">16%</span>
+                            <div class="progress ms-3" style="width:90px;height:8px;border-radius:4px;">
+                                <div class="progress-bar" style="width:16%;background:#10b981;border-radius:4px"></div>
                             </div>
                         </div>
                         <div class="d-flex align-items-center mb-3">
-                            <span class="badge me-2" style="width:10px;height:10px;background:#c5d8f0;border-radius:50%;padding:0"></span>
-                            <span>Edge</span>
-                            <span class="ms-auto fw-bold">8%</span>
-                            <div class="progress ms-3" style="width:80px;height:6px;border-radius:3px;">
-                                <div class="progress-bar" style="width:8%;background:#c5d8f0;border-radius:3px"></div>
+                            <span class="badge me-2" style="width:10px;height:10px;background:#f59e0b;border-radius:50%;padding:0"></span>
+                            <span class="fw-semibold">Microsoft Edge</span>
+                            <span class="ms-auto fw-bold text-dark">8%</span>
+                            <div class="progress ms-3" style="width:90px;height:8px;border-radius:4px;">
+                                <div class="progress-bar" style="width:8%;background:#f59e0b;border-radius:4px"></div>
                             </div>
                         </div>
                         <div class="d-flex align-items-center">
-                            <span class="badge me-2" style="width:10px;height:10px;background:#e2e8f0;border-radius:50%;padding:0"></span>
-                            <span>Others</span>
-                            <span class="ms-auto fw-bold">4%</span>
-                            <div class="progress ms-3" style="width:80px;height:6px;border-radius:3px;">
-                                <div class="progress-bar" style="width:4%;background:#e2e8f0;border-radius:3px"></div>
+                            <span class="badge me-2" style="width:10px;height:10px;background:#cbd5e1;border-radius:50%;padding:0"></span>
+                            <span class="fw-semibold">Other Sources</span>
+                            <span class="ms-auto fw-bold text-dark">4%</span>
+                            <div class="progress ms-3" style="width:90px;height:8px;border-radius:4px;">
+                                <div class="progress-bar" style="width:4%;background:#cbd5e1;border-radius:4px"></div>
                             </div>
                         </div>
                     </div>
@@ -271,27 +305,36 @@
 
 @push('styles')
 <style>
-    .apexcharts-tooltip { border-radius: 10px !important; border: none !important; box-shadow: 0 4px 16px rgba(0,0,0,0.08) !important; }
-    .apexcharts-legend-text { font-family: inherit !important; }
-    .progress { background: #f1f5f9 !important; }
+    .apexcharts-tooltip {
+        border-radius: 12px !important;
+        border: 1px solid #e2e8f0 !important;
+        box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.1) !important;
+        font-family: inherit !important;
+    }
+    .apexcharts-legend-text { font-family: inherit !important; color: #475569 !important; font-weight: 500 !important; }
+    .progress { background: #f1f5f9 !important; overflow: hidden; }
 </style>
 @endpush
 
 @push('scripts')
 <script>
-    var blue = '#4A90D9', lightBlue = '#6BA3E8', green = '#35cd3a', orange = '#ffa534', red = '#f3545d', purple = '#6861ce';
+    var primaryColor = '#6366f1', successColor = '#10b981', infoColor = '#0ea5e9', warningColor = '#f59e0b', dangerColor = '#ef4444';
 
-    // --- Sales & Purchase (Line Chart) ---
+    // --- Sales & Purchase (Area Chart with Gradient) ---
     var salesOptions = {
-        chart: { type: 'line', height: 300, toolbar: { show: false }, zoom: { enabled: false } },
-        colors: [blue, green],
+        chart: { type: 'area', height: 320, toolbar: { show: false }, zoom: { enabled: false } },
+        colors: [primaryColor, successColor],
         series: [
-            { name: 'Sales', data: [12000, 15000, 17000, 20000, 24000, 27000, 30000, 32000, 35000, 40000, 43000, 50000] },
-            { name: 'Purchase', data: [8000, 10000, 12000, 13000, 16000, 18000, 19000, 21000, 22000, 25000, 27000, 30000] }
+            { name: 'Revenue', data: [14000, 18000, 21000, 26000, 31000, 35000, 39000, 42000, 45000, 51000, 56000, 64000] },
+            { name: 'Purchases', data: [9000, 11000, 13000, 15000, 18000, 21000, 23000, 25000, 27000, 31000, 34000, 38000] }
         ],
+        fill: {
+            type: 'gradient',
+            gradient: { opacityFrom: 0.35, opacityTo: 0.03 }
+        },
         xaxis: { categories: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], axisBorder: { show: false }, axisTicks: { show: false } },
         yaxis: { labels: { formatter: function(v) { return '$' + v.toLocaleString(); } } },
-        stroke: { curve: 'smooth', width: 2.5 },
+        stroke: { curve: 'smooth', width: 3 },
         markers: { size: 0, hover: { size: 6 } },
         grid: { borderColor: '#f1f5f9', strokeDashArray: 4 },
         legend: { position: 'top', horizontalAlign: 'right' },
@@ -301,11 +344,11 @@
 
     // --- Orders (Donut Chart) ---
     var ordersOptions = {
-        chart: { type: 'donut', height: 280 },
-        colors: [blue, green, red],
-        series: [20, 100, 30],
-        labels: ['Pending', 'Delivered', 'Cancelled'],
-        plotOptions: { pie: { donut: { size: '70%', labels: { show: true, name: { show: true }, value: { show: true, fontSize: '18px', fontWeight: 700, color: '#1e293b' }, total: { show: true, label: 'Total', fontSize: '13px', fontWeight: 500, color: '#94a3b8', formatter: function() { return '150'; } } } } } },
+        chart: { type: 'donut', height: 300 },
+        colors: [infoColor, successColor, dangerColor],
+        series: [25, 110, 15],
+        labels: ['Processing', 'Delivered', 'Cancelled'],
+        plotOptions: { pie: { donut: { size: '72%', labels: { show: true, name: { show: true }, value: { show: true, fontSize: '20px', fontWeight: 800, color: '#0f172a' }, total: { show: true, label: 'Total Orders', fontSize: '13px', fontWeight: 600, color: '#64748b', formatter: function() { return '150'; } } } } } },
         dataLabels: { enabled: false },
         legend: { position: 'bottom' },
         stroke: { show: false },
@@ -313,17 +356,17 @@
     };
     new ApexCharts(document.querySelector('#ordersChart'), ordersOptions).render();
 
-    // --- Weekly Revenue (Bar Chart) ---
+    // --- Weekly Revenue (Rounded Bar Chart) ---
     var revenueOptions = {
-        chart: { type: 'bar', height: 280, toolbar: { show: false } },
-        colors: [blue, lightBlue],
+        chart: { type: 'bar', height: 300, toolbar: { show: false } },
+        colors: [primaryColor, infoColor],
         series: [
-            { name: 'Revenue', data: [3200, 4100, 2800, 5100, 4700, 6000, 5500] },
-            { name: 'Expenses', data: [2100, 2500, 1800, 2800, 2600, 3200, 3000] }
+            { name: 'Revenue', data: [3600, 4800, 3200, 5800, 5200, 6800, 6100] },
+            { name: 'Expenses', data: [2200, 2700, 1900, 3100, 2900, 3600, 3300] }
         ],
         xaxis: { categories: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], axisBorder: { show: false }, axisTicks: { show: false } },
         yaxis: { labels: { formatter: function(v) { return '$' + v.toLocaleString(); } } },
-        plotOptions: { bar: { borderRadius: 6, columnWidth: '55%', horizontal: false } },
+        plotOptions: { bar: { borderRadius: 8, columnWidth: '50%', horizontal: false } },
         dataLabels: { enabled: false },
         grid: { borderColor: '#f1f5f9', strokeDashArray: 4 },
         legend: { position: 'top', horizontalAlign: 'right' },
@@ -333,11 +376,11 @@
 
     // --- Traffic Sources (Pie Chart) ---
     var trafficOptions = {
-        chart: { type: 'pie', height: 280 },
-        colors: [blue, lightBlue, '#a0c4f0', '#c5d8f0', '#e2e8f0'],
+        chart: { type: 'pie', height: 300 },
+        colors: [primaryColor, infoColor, successColor, warningColor, '#cbd5e1'],
         series: [48, 24, 16, 8, 4],
         labels: ['Chrome', 'Firefox', 'Safari', 'Edge', 'Others'],
-        dataLabels: { enabled: true, formatter: function(v) { return v.toFixed(0) + '%'; }, style: { fontSize: '12px', fontWeight: 600 } },
+        dataLabels: { enabled: true, formatter: function(v) { return v.toFixed(0) + '%'; }, style: { fontSize: '12px', fontWeight: 700 } },
         legend: { position: 'bottom' },
         stroke: { show: false },
         tooltip: { y: { formatter: function(v) { return v + '%'; } } }

@@ -201,26 +201,26 @@
                                                             @method('PATCH')
                                                             @if($user->hasVerifiedEmail())
                                                                 <button type="submit" class="btn btn-sm p-0 border-0 bg-transparent" title="Click to mark email unverified">
-                                                                    <span class="badge bg-success"><i class='bx bx-check-circle me-1'></i> Verified</span>
+                                                                    <span class="badge badge-success-soft"><i class='bx bx-check-circle me-1'></i> Verified</span>
                                                                 </button>
                                                             @else
                                                                 <button type="submit" class="btn btn-sm p-0 border-0 bg-transparent" title="Click to mark email verified">
-                                                                    <span class="badge bg-warning text-dark"><i class='bx bx-time-five me-1'></i> Unverified</span>
+                                                                    <span class="badge badge-warning-soft"><i class='bx bx-time-five me-1'></i> Unverified</span>
                                                                 </button>
                                                             @endif
                                                         </form>
                                                         @else
                                                             @if($user->hasVerifiedEmail())
-                                                                <span class="badge bg-success"><i class='bx bx-check-circle me-1'></i> Verified</span>
+                                                                <span class="badge badge-success-soft"><i class='bx bx-check-circle me-1'></i> Verified</span>
                                                             @else
-                                                                <span class="badge bg-warning text-dark"><i class='bx bx-time-five me-1'></i> Unverified</span>
+                                                                <span class="badge badge-warning-soft"><i class='bx bx-time-five me-1'></i> Unverified</span>
                                                             @endif
                                                         @endcan
                                                     </td>
                                                     <td>{{ $user->phone }}</td>
                                                     <td>
                                                         @foreach($user->roles as $role)
-                                                            <span class="badge badge-secondary text-white mx-1">{{ $role->name }}</span>
+                                                            <span class="badge badge-primary-soft mx-1">{{ $role->name }}</span>
                                                         @endforeach
                                                     </td>
                                                     <td class="text-end">
