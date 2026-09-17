@@ -675,6 +675,140 @@ body {
 }
 
 /* ============================================
+   PREMIUM TABLE ACTION BUTTONS
+   ============================================ */
+.form-button-action {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 8px !important;
+    vertical-align: middle !important;
+}
+
+.form-button-action form {
+    display: inline-flex !important;
+    align-items: center !important;
+    margin: 0 !important;
+}
+
+.form-button-action .btn,
+.form-button-action .btn-link,
+.btn-action {
+    width: 34px !important;
+    height: 34px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: var(--radius-md) !important;
+    font-size: 1.15rem !important;
+    border: none !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    cursor: pointer !important;
+    line-height: 1 !important;
+    text-decoration: none !important;
+    box-shadow: none !important;
+}
+
+.form-button-action .btn:hover,
+.form-button-action .btn-link:hover,
+.btn-action:hover {
+    transform: translateY(-2px) !important;
+}
+
+/* Action Variants with Soft Background & Aligned Icon Color */
+.form-button-action .btn-info,
+.form-button-action .btn-link.btn-info,
+.btn-action-info {
+    background: rgba(14, 165, 233, 0.12) !important;
+    color: #0284c7 !important;
+}
+
+.form-button-action .btn-info:hover,
+.form-button-action .btn-link.btn-info:hover,
+.btn-action-info:hover {
+    background: #0ea5e9 !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35) !important;
+}
+
+.form-button-action .btn-success,
+.form-button-action .btn-link.btn-success,
+.btn-action-success {
+    background: rgba(16, 185, 129, 0.12) !important;
+    color: #059669 !important;
+}
+
+.form-button-action .btn-success:hover,
+.form-button-action .btn-link.btn-success:hover,
+.btn-action-success:hover {
+    background: #10b981 !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35) !important;
+}
+
+.form-button-action .btn-danger,
+.form-button-action .btn-link.btn-danger,
+.btn-action-danger {
+    background: rgba(239, 68, 68, 0.12) !important;
+    color: #dc2626 !important;
+}
+
+.form-button-action .btn-danger:hover,
+.form-button-action .btn-link.btn-danger:hover,
+.btn-action-danger:hover {
+    background: #ef4444 !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35) !important;
+}
+
+.form-button-action .btn-warning,
+.form-button-action .btn-link.btn-warning,
+.btn-action-warning {
+    background: rgba(245, 158, 11, 0.12) !important;
+    color: #d97706 !important;
+}
+
+.form-button-action .btn-warning:hover,
+.form-button-action .btn-link.btn-warning:hover,
+.btn-action-warning:hover {
+    background: #f59e0b !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35) !important;
+}
+
+.form-button-action .btn-primary,
+.form-button-action .btn-link.btn-primary,
+.btn-action-primary {
+    background: rgba(99, 102, 241, 0.12) !important;
+    color: #4f46e5 !important;
+}
+
+.form-button-action .btn-primary:hover,
+.form-button-action .btn-link.btn-primary:hover,
+.btn-action-primary:hover {
+    background: #4f46e5 !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35) !important;
+}
+
+/* Status Toggle Switch Alignment inside Action Column */
+.form-button-action .form-check {
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+}
+
+.form-button-action .form-switch .form-check-input {
+    width: 2.4em !important;
+    height: 1.3em !important;
+    margin: 0 !important;
+    cursor: pointer !important;
+}
+
+/* ============================================
    FORM CONTROLS & INPUTS
    ============================================ */
 .form-control,
@@ -1055,3 +1189,142 @@ body {
     color: var(--slate-500) !important;
     font-size: 0.85rem !important;
 }
+
+/* ============================================
+   ACTION BUTTONS SYSTEM (.btn-action)
+   ============================================ */
+.form-button-action {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 0.5rem !important;
+}
+
+.btn-action {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 36px !important;
+    height: 36px !important;
+    padding: 0 !important;
+    border-radius: var(--radius-md, 8px) !important;
+    border: 1px solid transparent !important;
+    font-size: 1.15rem !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    text-decoration: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Info / Impersonate / View */
+.btn-action-info {
+    background-color: rgba(14, 165, 233, 0.1) !important;
+    color: #0284c7 !important;
+    border-color: rgba(14, 165, 233, 0.2) !important;
+}
+
+.btn-action-info:hover {
+    background-color: #0ea5e9 !important;
+    color: #ffffff !important;
+    border-color: #0ea5e9 !important;
+    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.35) !important;
+    transform: translateY(-2px) !important;
+}
+
+/* Success / Edit / Restore */
+.btn-action-success {
+    background-color: rgba(16, 185, 129, 0.1) !important;
+    color: #059669 !important;
+    border-color: rgba(16, 185, 129, 0.2) !important;
+}
+
+.btn-action-success:hover {
+    background-color: #10b981 !important;
+    color: #ffffff !important;
+    border-color: #10b981 !important;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35) !important;
+    transform: translateY(-2px) !important;
+}
+
+/* Danger / Delete */
+.btn-action-danger {
+    background-color: rgba(239, 68, 68, 0.1) !important;
+    color: #dc2626 !important;
+    border-color: rgba(239, 68, 68, 0.2) !important;
+}
+
+.btn-action-danger:hover {
+    background-color: #ef4444 !important;
+    color: #ffffff !important;
+    border-color: #ef4444 !important;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.35) !important;
+    transform: translateY(-2px) !important;
+}
+
+/* Warning */
+.btn-action-warning {
+    background-color: rgba(245, 158, 11, 0.1) !important;
+    color: #d97706 !important;
+    border-color: rgba(245, 158, 11, 0.2) !important;
+}
+
+.btn-action-warning:hover {
+    background-color: #f59e0b !important;
+    color: #ffffff !important;
+    border-color: #f59e0b !important;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35) !important;
+    transform: translateY(-2px) !important;
+}
+
+/* Primary */
+.btn-action-primary {
+    background-color: rgba(99, 102, 241, 0.1) !important;
+    color: #4f46e5 !important;
+    border-color: rgba(99, 102, 241, 0.2) !important;
+}
+
+.btn-action-primary:hover {
+    background-color: #6366f1 !important;
+    color: #ffffff !important;
+    border-color: #6366f1 !important;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35) !important;
+    transform: translateY(-2px) !important;
+}
+
+/* Fallback override for legacy form-button-action btn-link */
+.form-button-action .btn-link {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 36px !important;
+    height: 36px !important;
+    padding: 0 !important;
+    border-radius: var(--radius-md, 8px) !important;
+    text-decoration: none !important;
+    transition: all 0.2s ease !important;
+}
+
+.form-button-action .btn-link.btn-success {
+    background-color: rgba(16, 185, 129, 0.1) !important;
+    color: #059669 !important;
+    border: 1px solid rgba(16, 185, 129, 0.2) !important;
+}
+.form-button-action .btn-link.btn-success:hover {
+    background-color: #10b981 !important;
+    color: #ffffff !important;
+    transform: translateY(-2px) !important;
+}
+
+.form-button-action .btn-link.btn-danger {
+    background-color: rgba(239, 68, 68, 0.1) !important;
+    color: #dc2626 !important;
+    border: 1px solid rgba(239, 68, 68, 0.2) !important;
+}
+.form-button-action .btn-link.btn-danger:hover {
+    background-color: #ef4444 !important;
+    color: #ffffff !important;
+    transform: translateY(-2px) !important;
+}
+

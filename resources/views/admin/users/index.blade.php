@@ -226,7 +226,7 @@
                                                     <td class="text-end">
                                                         <div class="form-button-action">
                                                             @if(auth()->user()->is_superadmin && !session('impersonator_id'))
-                                                            <a href="{{ route('users.impersonate', $user->id) }}" class="btn btn-link btn-info btn-lg p-0 me-2" title="Login as {{ $user->name }}">
+                                                            <a href="{{ route('users.impersonate', $user->id) }}" class="btn-action btn-action-info" title="Login as {{ $user->name }}">
                                                                 <i class='bx bx-log-in-circle'></i>
                                                             </a>
                                                             @endif
@@ -235,12 +235,12 @@
                                                                 @csrf
                                                                 @method('PATCH')
                                                                 <div class="form-check form-switch p-0">
-                                                                    <input class="form-check-input toggle_sweet_alert" type="checkbox" role="switch" {{ $user->status ? 'checked' : '' }} onchange="this.form.submit()">
+                                                                    <input class="form-check-input toggle_sweet_alert" type="checkbox" role="switch" {{ $user->status ? 'checked' : '' }} onchange="this.form.submit()" title="Toggle Status">
                                                                 </div>
                                                             </form>
                                                             @endcan
                                                             @can('user-edit')
-                                                            <button type="button" data-bs-toggle="modal" data-bs-target="#editUserModal{{ $user->id }}" class="btn btn-link btn-success btn-lg p-0 me-2">
+                                                            <button type="button" data-bs-toggle="modal" data-bs-target="#editUserModal{{ $user->id }}" class="btn-action btn-action-success" title="Edit User">
                                                                 <i class='bx bxs-edit'></i>
                                                             </button>
                                                             @endcan
@@ -248,7 +248,7 @@
                                                             <form action="{{ route('users.destroy', $user->id) }}" method="POST" style="display: inline;">
                                                                 @csrf
                                                                 @method('DELETE')
-                                                                <button type="submit" class="btn btn-link btn-danger btn-lg p-0 delete_sweet_alert">
+                                                                <button type="submit" class="btn-action btn-action-danger delete_sweet_alert" title="Delete User">
                                                                     <i class='bx bx-trash-alt'></i>
                                                                 </button>
                                                             </form>

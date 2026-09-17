@@ -55,8 +55,8 @@
                                                             <form action="{{ route('users.restore', $user->id) }}" method="POST" style="display: inline;">
                                                                 @csrf
                                                                 @method('PUT')
-                                                                <button type="submit" title="Restore" class="btn btn-link btn-success btn-lg p-0 restore_sweet_alert">
-                                                                    <i class='bx bx-revision'></i> Restore
+                                                                <button type="submit" title="Restore User" class="btn-action btn-action-success restore_sweet_alert">
+                                                                    <i class='bx bx-revision'></i>
                                                                 </button>
                                                             </form>
                                                             @endcan

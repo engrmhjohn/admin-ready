@@ -116,7 +116,7 @@
                                         <td class="text-end">
                                             <div class="form-button-action">
                                                 @can('role-edit')
-                                                <button type="button" data-bs-toggle="modal" data-bs-target="#editRoleModal{{ $role->id }}" class="btn btn-link btn-success btn-lg p-0 me-2">
+                                                <button type="button" data-bs-toggle="modal" data-bs-target="#editRoleModal{{ $role->id }}" class="btn-action btn-action-success" title="Edit Role">
                                                     <i class='bx bxs-edit'></i>
                                                 </button>
                                                 @endcan
@@ -124,7 +124,7 @@
                                                 <form action="{{ route('roles.destroy', $role->id) }}" method="POST" style="display: inline;">
                                                     @csrf
                                                     @method('DELETE')
-                                                    <button type="submit" class="btn btn-link btn-danger btn-lg p-0 delete_sweet_alert">
+                                                    <button type="submit" class="btn-action btn-action-danger delete_sweet_alert" title="Delete Role">
                                                         <i class='bx bx-trash-alt'></i>
                                                     </button>
                                                 </form>
