@@ -1,27 +1,30 @@
 <!-- Sidebar -->
-<div class="sidebar sidebar-style-2" data-background-color="purple">
+<div class="sidebar sidebar-style-2">
     <div class="sidebar-logo">
         <!-- Logo Header -->
-        <div class="logo-header" data-background-color="purple">
-            <a href="{{ route('dashboard') }}" class="logo text-decoration-none">
-                @if (isset($setting) && $setting->alternative_logo)
-                    <img src="{{ asset($setting->alternative_logo) }}" alt="navbar brand" class="navbar-brand" height="38">
+        <div class="logo-header">
+            <a href="{{ route('dashboard') }}" class="logo d-flex align-items-center gap-2 text-decoration-none">
+                @if (isset($setting) && $setting->main_logo)
+                    <img src="{{ asset($setting->main_logo) }}" alt="navbar brand" class="navbar-brand" height="38">
                 @else
-                    <div class="d-flex align-items-center gap-2">
-                        <div class="d-flex align-items-center justify-content-center rounded-3 p-2" style="background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); width: 36px; height: 36px; box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);">
-                            <i data-lucide="shield-check" style="width:20px;height:20px;color:#ffffff"></i>
-                        </div>
-                        <span class="fw-extrabold text-white fs-5 tracking-tight" style="letter-spacing: -0.02em;">ADMIN<span style="color:#818cf8;">READY</span></span>
+                    <div class="bg-primary text-white rounded-3 d-flex align-items-center justify-content-center shadow-sm" style="width:36px;height:36px;background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;">
+                        <i data-lucide="zap" style="width:20px;height:20px"></i>
+                    </div>
+                    <div class="d-flex flex-column">
+                        <span class="fw-bold text-dark fs-5 lh-1" style="letter-spacing:-0.5px;">ONESKY</span>
                     </div>
                 @endif
             </a>
-            <div class="nav-toggle">
-                <button class="btn btn-toggle sidenav-toggler">
-                    <i class="gg-menu-left"></i>
+            <div class="nav-toggle ms-auto">
+                <button class="btn btn-toggle toggle-sidebar" style="color: #000000 !important;">
+                    <i class="gg-menu-right" style="color: #000000 !important;"></i>
+                </button>
+                <button class="btn btn-toggle sidenav-toggler" style="color: #000000 !important;">
+                    <i class="gg-menu-left" style="color: #000000 !important;"></i>
                 </button>
             </div>
-            <button class="topbar-toggler more">
-                <i class="gg-more-vertical-alt"></i>
+            <button class="topbar-toggler more" style="color: #000000 !important;">
+                <i class="gg-more-vertical-alt" style="color: #000000 !important;"></i>
             </button>
         </div>
         <!-- End Logo Header -->
@@ -29,12 +32,19 @@
     <div class="sidebar-wrapper scrollbar scrollbar-inner">
         <div class="sidebar-content">
             <ul class="nav nav-secondary">
+                <!-- Section: MAIN -->
+                <li class="nav-section-title">MAIN MENU</li>
                 <li class="nav-item {{ request()->is('dashboard') ? 'active' : '' }}">
                     <a href="{{ route('dashboard') }}">
                         <i data-lucide="layout-dashboard"></i>
                         <p>Dashboard</p>
                     </a>
                 </li>
+
+                <!-- Section: ADMINISTRATION -->
+                @if(auth()->user()->can('user-view') || auth()->user()->can('setting-view'))
+                <li class="nav-section-title">ADMINISTRATION</li>
+                @endif
 
                 @can('user-view')
                 <li class="nav-item submenu {{ request()->routeIs('users*', 'roles*', 'permissions*') ? 'active' : '' }}">
@@ -48,7 +58,7 @@
                             @can('user-view')
                             <li class="{{ request()->routeIs('users.index') ? 'active' : '' }}">
                                 <a href="{{ route('users.index') }}">
-                                    <span class="sub-item">Users List</span>
+                                    <span class="sub-item">Users</span>
                                 </a>
                             </li>
                             @endcan
@@ -59,7 +69,6 @@
                                 </a>
                             </li>
                             @endcan
-
                             @can('role-view')
                             <li class="{{ request()->routeIs('roles*') ? 'active' : '' }}">
                                 <a href="{{ route('roles.index') }}">
@@ -79,24 +88,24 @@
                 </li>
                 @endcan
 
-                @can('setting-view')
                 <li class="nav-item submenu {{ request()->routeIs('settings*') ? 'active' : '' }}">
-                    <a data-bs-toggle="collapse" href="#website">
+                    <a data-bs-toggle="collapse" href="#website" aria-expanded="{{ request()->routeIs('settings*') ? 'true' : 'false' }}">
                         <i data-lucide="globe"></i>
                         <p>Website Management</p>
                         <span class="caret"></span>
                     </a>
                     <div class="collapse {{ request()->routeIs('settings*') ? 'show' : '' }}" id="website">
                         <ul class="nav nav-collapse pb-0">
+                            @can('setting-view')
                             <li class="{{ request()->routeIs('settings.index') ? 'active' : '' }}">
                                 <a href="{{ route('settings.index') }}">
-                                    <span class="sub-item">General Settings</span>
+                                    <span class="sub-item">Settings</span>
                                 </a>
                             </li>
+                            @endcan
                         </ul>
                     </div>
                 </li>
-                @endcan
             </ul>
         </div>
     </div>

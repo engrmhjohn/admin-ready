@@ -24,14 +24,14 @@ class UserController extends Controller
 
     public function index()
     {
-        $users = User::with('roles')->get();
+        $users = User::with(['roles'])->get();
         $roles = Role::all();
         return view('admin.users.index', compact('users', 'roles'));
     }
 
     public function trashed()
     {
-        $users = User::onlyTrashed()->with('roles')->get();
+        $users = User::onlyTrashed()->with(['roles'])->get();
         $roles = Role::all();
         return view('admin.users.trashed', compact('users', 'roles'));
     }

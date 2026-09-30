@@ -174,7 +174,6 @@
                                                     <th>Name</th>
                                                     <th>Username</th>
                                                     <th>Email</th>
-                                                    <th>Email Verified</th>
                                                     <th>Phone</th>
                                                     <th>Roles</th>
                                                     <th class="text-end">Action</th>
@@ -194,39 +193,16 @@
                                                     </td>
                                                     <td>{{ $user->username }}</td>
                                                     <td>{{ $user->email }}</td>
-                                                    <td>
-                                                        @can('user-toggle')
-                                                        <form action="{{ route('users.toggle-email-verification', $user->id) }}" method="POST" class="d-inline">
-                                                            @csrf
-                                                            @method('PATCH')
-                                                            @if($user->hasVerifiedEmail())
-                                                                <button type="submit" class="btn btn-sm p-0 border-0 bg-transparent" title="Click to mark email unverified">
-                                                                    <span class="badge badge-success-soft"><i class='bx bx-check-circle me-1'></i> Verified</span>
-                                                                </button>
-                                                            @else
-                                                                <button type="submit" class="btn btn-sm p-0 border-0 bg-transparent" title="Click to mark email verified">
-                                                                    <span class="badge badge-warning-soft"><i class='bx bx-time-five me-1'></i> Unverified</span>
-                                                                </button>
-                                                            @endif
-                                                        </form>
-                                                        @else
-                                                            @if($user->hasVerifiedEmail())
-                                                                <span class="badge badge-success-soft"><i class='bx bx-check-circle me-1'></i> Verified</span>
-                                                            @else
-                                                                <span class="badge badge-warning-soft"><i class='bx bx-time-five me-1'></i> Unverified</span>
-                                                            @endif
-                                                        @endcan
-                                                    </td>
                                                     <td>{{ $user->phone }}</td>
                                                     <td>
                                                         @foreach($user->roles as $role)
-                                                            <span class="badge badge-primary-soft mx-1">{{ $role->name }}</span>
+                                                            <span class="badge badge-secondary text-white mx-1">{{ $role->name }}</span>
                                                         @endforeach
                                                     </td>
                                                     <td class="text-end">
                                                         <div class="form-button-action">
                                                             @if(auth()->user()->is_superadmin && !session('impersonator_id'))
-                                                            <a href="{{ route('users.impersonate', $user->id) }}" class="btn-action btn-action-info" title="Login as {{ $user->name }}">
+                                                            <a href="{{ route('users.impersonate', $user->id) }}" class="btn btn-link btn-info btn-lg p-0 me-2" title="Login as {{ $user->name }}">
                                                                 <i class='bx bx-log-in-circle'></i>
                                                             </a>
                                                             @endif
@@ -235,12 +211,12 @@
                                                                 @csrf
                                                                 @method('PATCH')
                                                                 <div class="form-check form-switch p-0">
-                                                                    <input class="form-check-input toggle_sweet_alert" type="checkbox" role="switch" {{ $user->status ? 'checked' : '' }} onchange="this.form.submit()" title="Toggle Status">
+                                                                    <input class="form-check-input toggle_sweet_alert" type="checkbox" role="switch" {{ $user->status ? 'checked' : '' }} onchange="this.form.submit()">
                                                                 </div>
                                                             </form>
                                                             @endcan
                                                             @can('user-edit')
-                                                            <button type="button" data-bs-toggle="modal" data-bs-target="#editUserModal{{ $user->id }}" class="btn-action btn-action-success" title="Edit User">
+                                                            <button type="button" data-bs-toggle="modal" data-bs-target="#editUserModal{{ $user->id }}" class="btn btn-link btn-success btn-lg p-0 me-2">
                                                                 <i class='bx bxs-edit'></i>
                                                             </button>
                                                             @endcan
@@ -248,7 +224,7 @@
                                                             <form action="{{ route('users.destroy', $user->id) }}" method="POST" style="display: inline;">
                                                                 @csrf
                                                                 @method('DELETE')
-                                                                <button type="submit" class="btn-action btn-action-danger delete_sweet_alert" title="Delete User">
+                                                                <button type="submit" class="btn btn-link btn-danger btn-lg p-0 delete_sweet_alert">
                                                                     <i class='bx bx-trash-alt'></i>
                                                                 </button>
                                                             </form>

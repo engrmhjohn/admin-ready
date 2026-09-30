@@ -8,7 +8,6 @@ use Spatie\Permission\Models\Permission;
 
 class PermissionSeeder extends Seeder
 {
-
     public function run(): void
     {
         $permissions = [
@@ -31,7 +30,7 @@ class PermissionSeeder extends Seeder
             'permission-view',
             // User Impersonate
             'user-impersonate',
-            //Maintenance Permissions
+            // Maintenance Permissions
             'maintenance-on',
             'maintenance-off',
             // Setting Permissions

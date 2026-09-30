@@ -100,7 +100,7 @@
                                         <td class="text-center" style="max-width: 300px;">
                                             <div class="d-flex flex-wrap gap-1 align-items-center justify-content-center">
                                                 @forelse($role->permissions as $permission)
-                                                    <span class="badge badge-primary-soft">
+                                                    <span class="badge" style="background:rgba(74,144,217,0.1);color:#4A90D9;font-weight:500;padding:3px 8px;border-radius:4px;font-size:11px;white-space:nowrap;">
                                                         {{ ucwords(str_replace('-', ' ', $permission->name)) }}
                                                     </span>
                                                 @empty
@@ -116,7 +116,7 @@
                                         <td class="text-end">
                                             <div class="form-button-action">
                                                 @can('role-edit')
-                                                <button type="button" data-bs-toggle="modal" data-bs-target="#editRoleModal{{ $role->id }}" class="btn-action btn-action-success" title="Edit Role">
+                                                <button type="button" data-bs-toggle="modal" data-bs-target="#editRoleModal{{ $role->id }}" class="btn btn-link btn-success btn-lg p-0 me-2">
                                                     <i class='bx bxs-edit'></i>
                                                 </button>
                                                 @endcan
@@ -124,7 +124,7 @@
                                                 <form action="{{ route('roles.destroy', $role->id) }}" method="POST" style="display: inline;">
                                                     @csrf
                                                     @method('DELETE')
-                                                    <button type="submit" class="btn-action btn-action-danger delete_sweet_alert" title="Delete Role">
+                                                    <button type="submit" class="btn btn-link btn-danger btn-lg p-0 delete_sweet_alert">
                                                         <i class='bx bx-trash-alt'></i>
                                                     </button>
                                                 </form>

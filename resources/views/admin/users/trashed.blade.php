@@ -45,7 +45,7 @@
                                                     <td>{{ $user->phone }}</td>
                                                     <td>
                                                         @foreach($user->roles as $role)
-                                                            <span class="badge badge-primary-soft mx-1">{{ $role->name }}</span>
+                                                            <span class="badge badge-secondary text-white mx-1">{{ $role->name }}</span>
                                                         @endforeach
                                                     </td>
                                                     <td class="text-end">
@@ -55,8 +55,8 @@
                                                             <form action="{{ route('users.restore', $user->id) }}" method="POST" style="display: inline;">
                                                                 @csrf
                                                                 @method('PUT')
-                                                                <button type="submit" title="Restore User" class="btn-action btn-action-success restore_sweet_alert">
-                                                                    <i class='bx bx-revision'></i>
+                                                                <button type="submit" title="Restore" class="btn btn-link btn-success btn-lg p-0 restore_sweet_alert">
+                                                                    <i class='bx bx-revision'></i> Restore
                                                                 </button>
                                                             </form>
                                                             @endcan

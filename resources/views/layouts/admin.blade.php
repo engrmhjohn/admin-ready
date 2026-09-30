@@ -9,11 +9,6 @@
     <link rel="icon" href="{{ asset($setting->favicon) }}" type="image/x-icon"/>
     @endif
 
-    <!-- Google Fonts - Plus Jakarta Sans & Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
 	<!-- CSS Files -->
 	<link rel="stylesheet" href="{{ asset('admin') }}/assets/css/bootstrap.min.css">
 	<link rel="stylesheet" href="{{ asset('admin') }}/assets/css/plugins.min.css">
@@ -36,11 +31,6 @@
 	<link rel="stylesheet" href="{{ asset('admin') }}/assets/css/custom.css">
 
     <style>
-        body {
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
-            background-color: #f8fafc !important;
-            color: #1e293b;
-        }
         .select2-dropdown { z-index: 9999 !important; }
         .select2-search__field { width: 100% !important; }
     </style>
