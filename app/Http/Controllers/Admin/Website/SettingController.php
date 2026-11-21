@@ -27,6 +27,8 @@ class SettingController extends Controller
         $request->validate([
             'company_name'      => 'nullable|string|max:255',
             'phone'             => 'nullable|string|max:255',
+            'whatsapp_number'   => 'nullable|string|max:255',
+            'linkedin_url'      => 'nullable|url|max:255',
             'email'             => 'nullable|email|max:255',
             'address'           => 'nullable|string',
             'facebook_url'      => 'nullable|url|max:255',

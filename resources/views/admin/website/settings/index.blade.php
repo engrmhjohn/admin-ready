@@ -28,6 +28,14 @@
                                     <label class="form-label">Email</label>
                                     <input type="email" class="form-control" name="email" placeholder="Enter Email" value="{{ old('email', $setting->email) }}" />
                                 </div>
+                                <div class="col-md-4 mb-2">
+                                    <label class="form-label" for="whatsapp_number">WhatsApp Number</label>
+                                    <input type="tel" class="form-control" id="whatsapp_number" name="whatsapp_number" placeholder="Enter WhatsApp Number" value="{{ old('whatsapp_number', $setting->whatsapp_number) }}" />
+                                </div>
+                                <div class="col-md-4 mb-2">
+                                    <label class="form-label" for="linkedin_url">LinkedIn Url</label>
+                                    <input type="url" class="form-control" id="linkedin_url" name="linkedin_url" placeholder="Enter LinkedIn Url" value="{{ old('linkedin_url', $setting->linkedin_url) }}" />
+                                </div>
                                 <div class="col-md-8 mb-2">
                                     <label class="form-label">Address</label>
                                     <input type="text" class="form-control" name="address" placeholder="Enter Address" value="{{ old('address', $setting->address) }}" />
@@ -50,7 +58,7 @@
                                 </div>
                                 <div class="col-md-8 mb-2">
                                     <label class="form-label">Google Map Url</label>
-                                    <input type="text" class="form-control" name="google_map_url" placeholder="Enter Google Map Url" value="{{ old('google_map_url', $setting->google_map_url) }}" />
+                                    <textarea class="form-control" name="google_map_url" rows="3" placeholder="Enter Google Map Url">{{ old('google_map_url', $setting->google_map_url) }}</textarea>
                                 </div>
                                 <div class="col-md-4 mb-2">
                                     <label class="form-label">Instagram</label>

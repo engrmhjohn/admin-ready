@@ -13,6 +13,6 @@ class Setting extends Model
         'company_name', 'phone', 'email', 'address', 'facebook_url',
         'footer_text', 'office_hours', 'youtube_url', 'google_map_url',
         'instagram_url', 'short_description', 'main_logo',
-        'alternative_logo', 'favicon',
+        'alternative_logo', 'favicon', 'whatsapp_number', 'linkedin_url',
     ];
 }

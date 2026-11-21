@@ -21,8 +21,10 @@ return new class extends Migration
             $table->string('footer_text')->nullable();
             $table->string('office_hours')->nullable();
             $table->string('youtube_url')->nullable();
-            $table->string('google_map_url')->nullable();
+            $table->longText('google_map_url')->nullable();
             $table->string('instagram_url')->nullable();
+            $table->string('whatsapp_number')->nullable();
+            $table->string('linkedin_url')->nullable();
             $table->text('short_description')->nullable();
             $table->string('main_logo')->nullable();
             $table->string('alternative_logo')->nullable();
